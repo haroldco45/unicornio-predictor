@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeTrade AI - Unicorn Predictor</title>
+    <link rel="manifest" href="/manifest.json">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --brand-color: #00ff88; }
+        body { background: #0f172a; color: white; font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="p-6">
+
+    <header class="mb-10 text-center">
+        <h1 class="text-4xl font-bold text-emerald-400">VIBRA POSITIVAS HM</h1>
+        <p class="text-gray-400">Predicción de Crecimiento Exponencial</p>
+    </header>
+
+    <main class="max-w-md mx-auto bg-slate-800 p-8 rounded-2xl shadow-2xl border border-slate-700">
+        <h2 class="text-xl font-semibold mb-4">Parámetros del Negocio</h2>
+        
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm text-gray-400">Costo de Adquisición (CAC)</label>
+                <input type="number" id="cac" class="w-full bg-slate-900 border border-slate-600 p-2 rounded" value="5">
+            </div>
+            <div>
+                <label class="block text-sm text-gray-400">Lifetime Value (LTV)</label>
+                <input type="number" id="ltv" class="w-full bg-slate-900 border border-slate-600 p-2 rounded" value="150">
+            </div>
+            <button onclick="predecir()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-bold py-3 rounded-lg transition">
+                Calcular Potencial de Unicornio
+            </button>
+        </div>
+
+        <div id="resultado" class="mt-8 hidden">
+            <div class="p-4 bg-slate-900 rounded-lg border-l-4 border-emerald-400">
+                <p id="predictionText" class="text-lg"></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-20 text-center text-xs text-gray-500">
+        <p>© 2026 Vibras Positivas HM - Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function predecir() {
+            const cac = document.getElementById('cac').value;
+            const ltv = document.getElementById('ltv').value;
+            const ratio = ltv / cac;
+            const resDiv = document.getElementById('resultado');
+            const pText = document.getElementById('predictionText');
+
+            resDiv.classList.remove('hidden');
+            
+            if(ratio > 3) {
+                pText.innerHTML = "✅ **Potencial Alto.** Tu modelo es altamente escalable. Con un ratio LTV/CAC de " + ratio.toFixed(1) + ", el camino al billón es viable.";
+            } else {
+                pText.innerHTML = "⚠️ **Optimización requerida.** Debes mejorar la retención o bajar costos de marketing para alcanzar escala de unicornio.";
+            }
+        }
+    </script>
+</body>
+</html>
